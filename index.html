@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ur-Latn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>A question for you</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#702039;background:radial-gradient(ellipse at 50% 43%,#fff6f4,#ffdee6 72%,#ffd2e0);font:1rem system-ui;display:grid;place-items:center;min-height:100svh;text-align:center}
+body:before{content:"";position:fixed;inset:13px;border:1px dashed #da708878;border-radius:26px;pointer-events:none}
+main{position:relative;width:min(93%,680px);padding:48px 10px}
+svg{width:min(78vw,360px,49vh);overflow:visible}
+h1{font:normal clamp(2rem,8.5vw,4.25rem)/1.04 Georgia,serif;letter-spacing:-.053em;margin:14px 0}
+p{margin:0 auto 30px;line-height:1.65;font-size:clamp(1rem,4vw,1.2rem);color:#874257;white-space:pre-line;max-width:480px;overflow-wrap:anywhere}
+button{font:600 1.06rem system-ui;color:#a32750;background:#fff9fa;border:1px solid #eca5b8;border-radius:40px;min-width:clamp(98px,31vw,142px);padding:15px 20px;cursor:pointer;transition:transform .28s;box-shadow:0 4px 0 #efaabe}
+button:active{scale:.96}button:focus-visible{outline:3px solid #752044;outline-offset:5px}
+#sky{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+i{position:absolute;color:#f15a88;font:normal 26px Georgia;animation:float 5s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-25px) rotate(18deg) scale(1.15)}}
+#horse{animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+main{width:min(96%,1120px);padding:30px 12px}
+svg{width:min(82vw,410px,48svh)}
+h1{font-size:clamp(2rem,4.8vw,4rem);margin:clamp(20px,4svh,48px) auto 36px;max-width:15em;line-height:1.08;text-wrap:balance}
+p:empty{display:none}
+#choices{display:flex;align-items:center;justify-content:center;gap:26px}
+#yes{color:#d01a60;background:white;border:2px solid #ff97b9;padding:17px 27px}
+#yes:hover{background:#fff8fb;box-shadow:0 5px 0 #ed90af,0 8px 24px #c9326322}
+#slot,#no{width:132px;height:60px;min-width:0}
+#no{color:white;background:#e73276;border-color:#dc286a;box-shadow:0 4px 0 #b91654;touch-action:none;z-index:4}
+[hidden]{display:none!important}
+b{position:absolute;animation:float 6s ease-in-out alternate infinite;color:#ea528b;opacity:.42;font:1000 clamp(14px,1.65vw,26px) 'Arial Rounded MT Bold',system-ui;letter-spacing:-.045em;-webkit-text-stroke:1px;text-shadow:1px 3px white}
+b:first-child{left:5%;top:26%;rotate:-15deg}
+b:nth-child(2){right:5%;top:71%;rotate:12deg;animation-delay:-3s}
+@media(max-width:960px){b:first-child{top:8%}b:nth-child(2){top:94%}}
+@media(max-width:640px){#choices{flex-direction:column;gap:18px}#yes{max-width:340px}main{padding:65px 14px}b:first-child{top:6%}h1{margin-bottom:25px}}
+@media(prefers-reduced-motion:reduce){b{animation:none}}
+
+#sky>*{animation:none;line-height:1;white-space:nowrap}
+#sky{overflow:hidden}
+#sky b{rotate:0deg;opacity:.42}
+p:not(:empty){background:#fff;padding:clamp(18px,4vw,36px);border-radius:24px;box-shadow:0 12px 35px #b1295514;max-width:620px;border:1px solid #ffd5e2}
+main:has(#choices[hidden]) svg{width:min(54vw,260px)}
+
+#no{position:relative}
+#no.mad{background:#da2134;border-color:#a1162e;box-shadow:0 5px #9d1833,0 0 0 7px #ff6f762e;animation:temper .12s ease-in-out 5}
+#no.mad::before{content:"";display:inline-block;vertical-align:middle;margin:-2px 7px 0 -2px;width:29px;height:27px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 28'%3E%3Cg stroke='white' stroke-width='3.2' fill='none' stroke-linecap='round'%3E%3Cpath d='M3 4L12 9M29 4L20 9M9 13v1M23 13v1M10 24Q16 17 22 24'/%3E%3C/g%3E%3C/svg%3E")}
+@keyframes temper{25%{transform:translateX(-4px) rotate(-4deg)}75%{transform:translateX(4px) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){#no.mad{animation:none}}
+#track{width:calc(100vw - 28px);margin-left:50%;transform:translateX(-50%);position:relative;overflow:hidden}
+#rider{width:min(295px,46vw,40vh);display:block;visibility:hidden}
+.run{animation:gallop .48s ease-in-out infinite}
+.fore,.rear{animation:stride .48s ease-in-out infinite alternate;transform-origin:95px 157px}
+.rear{transform-origin:202px 155px;animation-direction:alternate-reverse}
+.far{animation-delay:-.48s}
+.girl{animation:ride .48s ease-in-out infinite;transform-origin:147px 119px}
+.tail,.hair{animation:wave .48s ease-in-out infinite;transform-origin:213px 135px}
+.hair{transform-origin:168px 42px}
+@keyframes stride{from{transform:rotate(-42deg)}to{transform:rotate(12deg)}}
+@keyframes gallop{50%{transform:translateY(-6px)}}
+@keyframes ride{50%{transform:translateY(-3px) rotate(-6deg)}}
+@keyframes wave{50%{transform:rotate(-12deg)}}
+section p:not(:empty){max-width:760px;text-align:left;white-space:pre-wrap;font-size:clamp(1rem,1.6vw,1.16rem);line-height:1.7}
+body:has(#choices[hidden]) main{padding-top:22px}
+</style>
+<div id="sky" aria-hidden="true"></div>
+<main>
+<div id="track">
+<svg id="rider" viewBox="0 0 300 250" role="img" aria-label="A girl riding a galloping white horse">
+<ellipse cx="140" cy="235" rx="97" ry="6" fill="#ad3b65" opacity=".14"/>
+<g stroke="#532940" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="white">
+<g class="run">
+<path class="tail" d="M206 130C248 96 257 146 294 121Q285 145 264 145L285 153Q269 165 240 147L211 149Z" fill="#d4badb"/>
+<g class="fore far" fill="#ded6ea"><path d="M108 153L88 200L57 224L47 214L77 186L83 148Z"/><path fill="#643944" d="M55 207L65 219L51 228L41 218Z"/></g>
+<g class="rear far" fill="#ded6ea"><path d="M203 143L226 184L255 212L246 224L209 196L180 163Z"/><path fill="#643944" d="M243 205L258 215L250 228L235 218Z"/></g>
+<path d="M52 95Q99 76 118 129C154 143 179 112 207 129C243 152 211 188 180 179Q151 174 121 182Q76 193 72 143L60 118Z"/>
+<g class="rear"><path d="M180 151Q172 174 206 192L246 224L256 212L224 182Q225 160 215 145"/><path fill="#694450" d="M242 203L259 213L251 227L234 216Z"/></g>
+<g class="fore"><path d="M85 146L76 184L45 214L55 226L92 199L113 162"/><path fill="#694450" d="M56 204L67 219L50 230L40 217Z"/></g>
+<path d="M57 102L44 73Q60 72 65 91L77 72L79 101" />
+<path d="M92 116Q90 84 53 95L12 127Q1 140 16 150Q28 156 57 132L76 130"/>
+<path fill="#fed3dc" d="M13 127Q31 126 33 146Q11 160 8 140Z"/>
+<circle cx="17" cy="137" r="2"/><ellipse cx="51" cy="113" rx="4" ry="5" fill="#422237"/>
+<path d="M30 114L46 138Q77 160 131 96M72 96L54 132" fill="none" stroke="#a62c58"/>
+<path d="M117 130Q146 134 177 126L184 157Q142 173 117 152Z" fill="#e73570"/>
+<path d="M125 126Q153 132 175 122" stroke-width="10"/>
+<g class="girl">
+<path class="hair" d="M164 43C184 12 209 64 234 42Q218 78 179 62L197 73Q162 76 164 43Z" fill="#693449"/>
+<path d="M143 78L143 60L159 58L160 85Z" fill="#ffc8a5"/>
+<path d="M130 80Q144 65 162 76L175 118Q150 130 128 113Z" fill="#f65985"/>
+<path d="M154 87L134 105L112 98" stroke-width="16" fill="none"/>
+<path d="M154 87L134 105L112 98" stroke="#ff91ae" stroke-width="9" fill="none"/>
+<circle cx="109" cy="97" r="7" fill="#704052"/>
+<path d="M130 116L167 115Q182 132 149 135L136 159L118 153L129 129Z" fill="#533759"/>
+<path d="M121 143L140 149L132 173L101 169Q100 159 115 158Z" fill="#733646"/>
+<path d="M117 40Q111 74 143 72Q168 72 171 43Z" fill="#ffcca7"/>
+<path d="M146 43Q155 70 170 57L174 38" fill="#693449"/>
+<circle cx="129" cy="53" r="2.5"/>
+<path d="M123 62Q129 67 135 61" fill="none" stroke-width="2.5"/>
+<path d="M114 40C115-1 176-1 175 44L100 43Q102 38 114 40Z" fill="#653253"/>
+<path d="M119 32L169 34" stroke="#ff7eaa" stroke-width="6"/>
+</g></g></g></svg></div>
+<section aria-live="polite"><h1>Kya Ap Mere Bachon Ko BBA Parhayen Gi?</h1><p></p></section>
+<div id="choices"><button id="yes">Me Kiun Parhan , Unki Maa Parhaye Na!</button><div id="slot"><button id="no">Ji Ji</button></div></div>
+<button id="again" hidden>Start again</button>
+</main>
+<script>
+const note=`Happy Birthday to my coolest teacherrr , meri to nahi but technically to ha hi naa!! I wanted to say every time apny class me meri Tareef ki ha uske liyee bohot sara Thank Youuuu😝 (Its appreciated and seen) bethe bithaye ik oor baat yaad agai you know our first interaction , apne mera college me admission kya tha , form fill kya tha and when you asked my baba for his number to put that in form too vo Punjabi me bolne lag gaye thy and uss time apkaa face dekhne wala tha🤣🤣🤣 I still get laugh when I remember this. If I may ask app kitne years ki hogaiii ha abb 27 ya 28?😈😈😈. When are you letting me ride the HORSE🤨 because I heard somewhere Riding Horse increase Testosterone and High Testosterone will increase my Musclesssss😼😤😼. When are you going to Spainnnnnnn btwww🫢 mujhe lagta apko pehly Allah k Ghar chaly jana chahiye😺 and apky saath maine ik optical illusion share kya tha where you get descend as you come near Yeah that was 100000% correct , it might be true because you are very choti🤏🏼🤏🏼🤏🏼 ( in front of me ) hehehehehehe. And Yeah apkyy Laptop pe Perfume mene lagai thi and if I get anymore chance I will do the same😝😝😝
+ 
+Very Happy Returns of Dayy 
+World biggest Patheticccc 
+aahmad`;
+const musicFile="";
+const song=musicFile?new Audio(musicFile):null;
+const $=s=>document.querySelector(s),yes=$('#yes'),no=$('#no'),again=$('#again'),sky=$('#sky'),quiet=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const track=$('#track'), rider=$('#rider');
+function cross(initial=false){
+ if(track.hidden)return;
+ const w=rider.clientWidth,d=track.clientWidth;
+ rider.style.visibility='visible';
+ if(quiet){rider.style.margin='auto';return}
+ const flight=rider.animate([{transform:'translateX('+d+'px)'},{transform:'translateX(-'+(w*.022)+'px)'}],{duration:Math.max(3500,d*5),fill:'forwards'});
+ if(initial)flight.currentTime=flight.effect.getTiming().duration*(d+w)/(2*d);
+ flight.onfinish=()=>{
+  if(track.hidden)return;
+  rider.style.visibility='hidden';flight.cancel();
+  for(let k=0;k<19;k++){
+   const spark=document.createElement('span');
+   spark.textContent=k%3?'♥':'•';
+   spark.style.cssText='position:absolute;top:49%;left:0;color:#dd285d;font-size:'+(15+Math.random()*20)+'px';
+   track.append(spark);
+   spark.animate([{opacity:1},{transform:'translate('+(Math.random()*w*.8)+'px,'+((Math.random()-.5)*w*.85)+'px) rotate(90deg) scale(.25)',opacity:0}],540).onfinish=()=>spark.remove()
+  }
+  setTimeout(()=>cross(),640)
+ };
+}
+cross(true);
+function heart(x,y,size){
+ const h=document.createElement('i');h.textContent='♥';h.style.cssText='left:'+x+'%;top:'+y+'%;font-size:'+size+'px;opacity:'+(size/85)+';animation-delay:-'+Math.random()*5+'s;rotate:'+(Math.random()*50-25)+'deg';sky.append(h);return h
+}
+
+function rise(word,phase=0){
+ const f=document.createElement(word?'b':'i');
+ f.textContent=word?'PATHETICSSS':'♥';
+ f.style.cssText='top:0;left:0;font-size:'+(word?Math.min(24,innerWidth*.042):17+Math.random()*22)+'px';
+ sky.append(f);
+ const width=f.offsetWidth,height=f.offsetHeight;
+ const lane=Math.max(0,(innerWidth-width)/2-26);
+ const margin=19+Math.random()*lane*.65;
+ const x=Math.random()<.5?margin:innerWidth-margin-width;
+ f.style.left=x+'px';
+ if(!word)f.style.opacity=.2+Math.random()*.32;
+ if(quiet){f.style.top=phase*88+5+'%';return}
+ const duration=7600+Math.random()*5500;
+ const flight=f.animate([{transform:'translateY(100dvh)'},{transform:'translate('+ (x<innerWidth/2?18:-18)+'px,50dvh) rotate(10deg)'},{transform:'translateY(13px)'}],{duration,fill:'forwards'});
+ flight.currentTime=phase*duration;
+ flight.onfinish=()=>{
+   const box=f.getBoundingClientRect(); f.remove();
+   for(let k=0;k<9;k++){
+    const dot=document.createElement('span'),ang=Math.PI*k/8;
+    dot.style.cssText='position:absolute;background:#ff6397;width:6px;height:6px;border-radius:50%;left:'+(box.left+width/2)+'px;top:'+(13+height/2)+'px';
+    sky.append(dot);
+    dot.animate([{opacity:.85},{transform:'translate('+Math.cos(ang)*42+'px,'+Math.sin(ang)*38+'px) scale(.1)',opacity:0}],380).onfinish=()=>dot.remove()
+   }
+   setTimeout(()=>rise(word),word?1800:200);
+ }
+}
+for(let j=0;j<18;j++)rise(false,j/18);
+rise(true,.3);rise(true,.83);
+function littleRide(phase=0){
+ if(quiet)return;
+ const mini=rider.cloneNode(true);
+ mini.removeAttribute('id');
+ mini.removeAttribute('style');
+ mini.classList.add('mini');
+ const width=Math.min(96,innerWidth*.145)*(0.74+Math.random()*.26),height=width*5/6;
+ const W=sky.clientWidth,H=sky.clientHeight;
+ const side=Math.floor(Math.random()*4);
+ const rand=()=>.05+.9*Math.random();
+ const left=side===0||side>1&&Math.random()<.5;
+ const x=side<2?(left?-width:W):rand()*(W-width);
+ const y=side<2?rand()*(H-height):(side===2?-height:H);
+ const endX=left?W-width-14:14;
+ const endY=side<2?rand()*(H-height):side===2?H-height-14:14;
+ const vertical=side>1;
+ const destX=vertical?(left?x+(W-width-14-x)*rand():14+(x-14)*rand()):endX;
+ mini.style.cssText='position:absolute;left:0;top:0;width:'+width+'px;opacity:.48;scale:'+(left?'-1':'1')+' 1';
+ sky.append(mini);
+ const at=(a,b)=>({translate:a+'px '+b+'px'});
+ const trip=mini.animate([at(x,y),at((x+destX)/2,(y+endY)/2+Math.sin(x)*18),at(destX,endY)],{duration:6800+Math.random()*3400,fill:'forwards'});
+ trip.currentTime=phase*trip.effect.getTiming().duration;
+ trip.onfinish=()=>{
+   const cx=destX+width/2,cy=endY+height/2;
+   mini.animate([{opacity:.48,transform:'scale(1)'},{opacity:.8,transform:'scale(1.18)'},{opacity:0,transform:'scale(0)'}],185).onfinish=()=>mini.remove();
+   for(let j=0;j<10;j++){
+     const spark=heart(cx/W*100,cy/H*100,10+Math.random()*10);
+     const a=j*Math.PI/5,dist=22+Math.random()*35;
+     spark.animate([{opacity:.85,translate:'-50% -50%'},{opacity:0,translate:Math.cos(a)*dist+'px '+Math.sin(a)*dist+'px',scale:.15}],500).onfinish=()=>spark.remove()
+   }
+   setTimeout(()=>littleRide(),650+Math.random()*1400)
+ }
+}
+littleRide(.21);littleRide(.68);
+if(innerWidth>760)littleRide(.94);
+function pop(){
+ if(quiet)return;
+ for(let n=0;n<44;n++){
+ const h=heart(50,46,14+Math.random()*36),a=n*2.4;
+ h.animate([{translate:'0 0',opacity:1,scale:.2},{translate:Math.sin(a)*65+'vw '+Math.cos(a)*70+'vh',opacity:0,scale:1.6}],{duration:1250+Math.random()*1200,easing:'ease-out'}).onfinish=()=>h.remove()
+ }}
+
+function dodge(e){
+ e.preventDefault();
+ const r=no.getBoundingClientRect(),w=innerWidth-r.width-40,h=innerHeight-r.height-40;
+
+ const fixed=yes.getBoundingClientRect();
+ let x,y;
+ for(let i=0;i<150;i++){
+   x=20+Math.random()*w;y=20+Math.random()*h;
+   if(x<fixed.right+12&&x+r.width>fixed.left-12&&y<fixed.bottom+12&&y+r.height>fixed.top-12)continue;
+   if(Math.hypot(x-r.left,y-r.top)<Math.min(210,Math.max(w,h)*.42))continue;
+   if(e.clientX>x-20&&e.clientX<x+r.width+20&&e.clientY>y-20&&e.clientY<y+r.height+20)continue;
+   break
+ }
+ Object.assign(no.style,{position:'fixed',left:x+'px',top:y+'px'});
+}
+
+let escapeTimer;
+function fleeLater(e,delay){
+ clearTimeout(escapeTimer);
+ escapeTimer=setTimeout(()=>{
+   no.classList.remove('mad');
+   dodge(e);
+ },delay);
+}
+no.onpointerenter=e=>{
+ if(e.pointerType==='mouse'&&!no.classList.contains('mad'))fleeLater(e,380);
+};
+no.onpointerdown=e=>{
+ clearTimeout(escapeTimer);
+ no.setPointerCapture(e.pointerId);
+};
+no.onpointercancel=e=>fleeLater(e,100);
+no.onclick=e=>{
+ no.classList.remove('mad');
+ void no.offsetWidth;
+ no.classList.add('mad');
+ fleeLater(e,850);
+};
+onresize=()=>no.removeAttribute('style');
+yes.onclick=()=>{
+ clearTimeout(escapeTimer);
+ track.hidden=true;window.scrollTo(0,0);$('#choices').hidden=true;again.hidden=false;
+ $('h1').textContent='Happy Birthday!';
+ $('p').textContent=note;
+ pop();song?.play().catch(()=>{});again.focus({preventScroll:true});
+};
+again.onclick=()=>location.reload();
+</script></html>
